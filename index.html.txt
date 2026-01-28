@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نتيجة الطالب - معهد الوادي العالي للهندسة والتكنولوجيا</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+    }
+    h1, h2 { color: #333; }
+
+    .form-container, .result-container {
+      background-color: #fff;
+      padding: 15px;
+      margin: 10px auto;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    input {
+      padding: 10px;
+      width: 45%;
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .gpa {
+      font-weight: bold;
+      color: #c00;
+      font-size: 18px;
+      margin-top: 15px;
+      text-align: right;
+    }
+
+    .result-container p {
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>معهد الوادي العالي للهندسة والتكنولوجيا</h1>
+  <h2>الاستعلام عن النتيجة</h2>
+
+  <div class="form-container">
+    <input type="text" id="studentCode" placeholder="كود الطالب">
+    <input type="text" id="nationalId" placeholder="الرقم القومي">
+    <button onclick="checkResult()">عرض البيانات</button>
+  </div>
+
+  <div id="resultContainer" class="result-container" style="display:none;"></div>
+
+  <script>
+    const results = {
+      "STUDENT_KEY": {
+        name: "محمد رمضان عبد المنعم محمد",
+        finalGpa: 3.2,
+        subjects: [
+          { code: "ES 312", name: "بحوث العمليات والحاسبات", grade: "C+", gpa: 2.3 },
+          { code: "ES 341", name: "نظم التحكم الرقمي اللاخطى", grade: "C+", gpa: 2.3 },
+          { code: "ES 334", name: "النظم المدمجة", grade: "C",  gpa: 2.0 },
+          { code: "ES 311", name: "تحليل الخوارزميات", grade: "A+", gpa: 3.8 },
+          { code: "ES x35", name: "عمارة الحاسب", grade: "D+", gpa: 1.9 },
+          { code: "ES 332", name: "خوارزميات معالجة ونقل الإشارات الرقمية", grade: "C", gpa: 2.0 }
+        ]
+      }
+    };
+
+    function checkResult() {
+      const code = document.getElementById('studentCode').value.trim();
+      const nid = document.getElementById('nationalId').value.trim();
+
+      if (!code || !nid) {
+        alert("من فضلك أدخل كود الطالب والرقم القومي");
+        return;
+      }
+
+      const student = results["STUDENT_KEY"];
+
+      let html = `
+        <p><strong>النتيجة:</strong> الترم الثاني – الفرقة الثالثة</p>
+        <p><strong>اسم الطالب:</strong> ${student.name}</p>
+        <p><strong>كود الطالب:</strong> ${code}</p>
+        <p><strong>الرقم القومي:</strong> ${nid}</p>
+
+        <table>
+          <tr>
+            <th>كود المادة</th>
+            <th>اسم المادة</th>
+            <th>التقدير</th>
+            <th>المعدل للمادة</th>
+          </tr>
+      `;
+
+      student.subjects.forEach(sub => {
+        html += `
+          <tr>
+            <td>${sub.code}</td>
+            <td>${sub.name}</td>
+            <td>${sub.grade}</td>
+            <td>${sub.gpa}</td>
+          </tr>
+        `;
+      });
+
+      html += `
+        </table>
+        <p class="gpa">المعدل التراكمي النهائي (GPA): ${student.finalGpa}</p>
+      `;
+
+      document.getElementById('resultContainer').innerHTML = html;
+      document.getElementById('resultContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
